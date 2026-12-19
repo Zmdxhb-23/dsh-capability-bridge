@@ -1,0 +1,36 @@
+# ============================================================================
+# dsh-capability-bridge —— DSH bundle patch
+# ============================================================================
+# 把本插件的入口插入配置树。`config:` 块是插件的默认设置，用户可在 DSH
+# 「插件」页该行的详情页里修改（也可直接在本 profile 的 cordis.patch.yml
+# 里覆盖），修改后的值会作为第二个参数传给 lib/index.js 的 apply(ctx, config)。
+#
+# 两级模型（均专用于能力桥接，与 DSH 对话主模型无关）：
+#   主模型   baseUrl / apiKey / model            —— 默认先调用，快、便宜
+#   兜底模型 fallbackBaseUrl / fallbackApiKey / fallbackModel
+#             —— 主模型超时/失败自动切换；forceFallback=true 强制走兜底
+#
+# 字段说明：
+#   baseUrl          主模型 OpenAI 兼容接口基地址（含 /v1，或直接填到 /chat/completions）
+#   apiKey           主模型 API 密钥（留空则不加 Authorization 头）
+#   model            主模型 id（必填）
+#   fallbackBaseUrl  兜底模型基地址（可选，留空则不启用兜底）
+#   fallbackApiKey   兜底模型 API 密钥
+#   fallbackModel    兜底模型 id（可选，留空则不启用兜底）
+#   timeoutMs        单次请求超时（毫秒）
+#   maxTokens        最大生成 token，留空 = 用服务端默认
+#   temperature      采样温度，留空 = 不发送该参数（部分推理模型不支持）
+# ============================================================================
+- insert:
+    - id: dsh-capability-bridge
+      name: dsh-capability-bridge
+      config:
+        baseUrl: "https://api.deepseek.com/v1"
+        apiKey: ""
+        model: ""
+        fallbackBaseUrl: ""
+        fallbackApiKey: ""
+        fallbackModel: ""
+        timeoutMs: 120000
+        maxTokens: ""
+        temperature: ""
