@@ -1,7 +1,7 @@
 {
   "name": "dsh-capability-bridge",
   "version": "0.1.0",
-  "description": "DSH 能力桥接插件：为当前模型缺失的能力（识图/视觉、以及其它模型能力）注册一个 capability_call 工具，按设定好的 baseUrl / apiKey / model 自主调用 OpenAI 兼容接口完成",
+  "description": "DSH 能力桥接插件：为当前模型缺失的能力（识图/视觉、以及其它模型能力）注册一个 capability_call 工具，按设定好的 baseUrl / apiKey / model 自主调用 OpenAI 兼容接口或 Google Vertex 原生接口完成",
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
@@ -12,7 +12,9 @@
     "vision",
     "multimodal",
     "image-recognition",
-    "openai-compatible"
+    "openai-compatible",
+    "vertex-ai",
+    "gemini"
   ],
   "engines": {
     "node": ">=22",
@@ -22,11 +24,22 @@
     ".": {
       "default": "./lib/index.js"
     },
+    "./client": {
+      "default": "./lib/client.js"
+    },
     "./package.json": "./package.json"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
     }
   },
   "files": [
@@ -36,6 +49,7 @@
   ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1-rc.1",
+    "@deepseek-ai/schemastery": "~3.20.1",
     "@deepseek-ai/dsh-tools": ">=0.0.1-rc.1"
   }
 }
