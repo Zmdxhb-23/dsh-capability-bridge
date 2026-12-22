@@ -11,10 +11,11 @@
 #             —— 主模型超时/失败自动切换；forceFallback=true 强制走兜底
 #
 # 字段说明：
-#   baseUrl          主模型 OpenAI 兼容接口基地址（含 /v1，或直接填到 /chat/completions）
-#   apiKey           主模型 API 密钥（留空则不加 Authorization 头）
-#   model            主模型 id（必填）
-#   fallbackBaseUrl  兜底模型基地址（可选，留空则不启用兜底）
+#   baseUrl          主模型接口基地址：OpenAI 兼容地址（含 /v1，或直接到 /chat/completions），
+#                    或 Google Vertex 原生地址（https://aiplatform.googleapis.com 或 vertex: 前缀）
+#   apiKey           主模型 API 密钥（OpenAI 兼容走 Authorization Bearer；Vertex 走 x-goog-api-key）
+#   model            主模型 id（必填；Vertex 时直接填模型名，如 gemini-2.5-flash）
+#   fallbackBaseUrl  兜底模型基地址（可选，留空则不启用兜底；同样支持 OpenAI 兼容 / Vertex 两种地址）
 #   fallbackApiKey   兜底模型 API 密钥
 #   fallbackModel    兜底模型 id（可选，留空则不启用兜底）
 #   timeoutMs        单次请求超时（毫秒）
@@ -32,5 +33,5 @@
         fallbackApiKey: ""
         fallbackModel: ""
         timeoutMs: 120000
-        maxTokens: ""
-        temperature: ""
+        maxTokens: null
+        temperature: null
